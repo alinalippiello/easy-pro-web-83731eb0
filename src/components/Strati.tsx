@@ -1466,6 +1466,14 @@ const Strati = () => {
               >
                 ↷ Ripeti ultimo riordino{redoCount > 0 ? ` (${redoCount})` : ''}
               </button>
+              <button
+                type="button"
+                onClick={() => setHistoryOpen(true)}
+                className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-foreground/40 bg-background text-foreground font-body text-[10px] uppercase tracking-[0.2em] hover:bg-foreground hover:text-background transition"
+                title="Mostra cronologia modifiche"
+              >
+                ⊕ Storia
+              </button>
             </div>
           )}
 
