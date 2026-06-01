@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-05-03T16:33:29.290Z",
+  "generatedAt": "2026-06-01T12:55:25.390Z",
   "baselineExisted": true,
   "summary": {
     "totalPages": 14,
@@ -7,7 +7,9 @@
     "updated": 0,
     "new": 0,
     "removed": 0,
-    "regressions": 0
+    "regressions": 0,
+    "hashOnlyPages": 0,
+    "hashOnlyChangesTotal": 0
   },
   "regressions": [],
   "pages": [
@@ -15,6 +17,8 @@
       "label": "home",
       "status": "OK",
       "url": "https://alinalippiello.com",
+      "hasHashOnlyChanges": false,
+      "hashOnlyCount": 0,
       "baseline": {
         "label": "home",
         "file": "index.html",
@@ -53,6 +57,8 @@
       "label": "/legal",
       "status": "OK",
       "url": "https://alinalippiello.com/legal",
+      "hasHashOnlyChanges": false,
+      "hashOnlyCount": 0,
       "baseline": {
         "label": "/legal",
         "file": "legal/index.html",
@@ -91,6 +97,8 @@
       "label": "wernigerode-fase-1",
       "status": "OK",
       "url": "https://alinalippiello.com/progetti/wernigerode-fase-1",
+      "hasHashOnlyChanges": false,
+      "hashOnlyCount": 0,
       "baseline": {
         "label": "wernigerode-fase-1",
         "file": "progetti/wernigerode-fase-1/index.html",
@@ -129,6 +137,8 @@
       "label": "wernigerode-fase-2",
       "status": "OK",
       "url": "https://alinalippiello.com/progetti/wernigerode-fase-2",
+      "hasHashOnlyChanges": false,
+      "hashOnlyCount": 0,
       "baseline": {
         "label": "wernigerode-fase-2",
         "file": "progetti/wernigerode-fase-2/index.html",
@@ -167,6 +177,8 @@
       "label": "novecento-piu-cento-museo",
       "status": "OK",
       "url": "https://alinalippiello.com/progetti/novecento-piu-cento-museo",
+      "hasHashOnlyChanges": false,
+      "hashOnlyCount": 0,
       "baseline": {
         "label": "novecento-piu-cento-museo",
         "file": "progetti/novecento-piu-cento-museo/index.html",
@@ -205,6 +217,8 @@
       "label": "wohnen-am-illerpark-neu-ulm",
       "status": "OK",
       "url": "https://alinalippiello.com/progetti/wohnen-am-illerpark-neu-ulm",
+      "hasHashOnlyChanges": false,
+      "hashOnlyCount": 0,
       "baseline": {
         "label": "wohnen-am-illerpark-neu-ulm",
         "file": "progetti/wohnen-am-illerpark-neu-ulm/index.html",
@@ -243,6 +257,8 @@
       "label": "shinkenchiku-4-houses",
       "status": "OK",
       "url": "https://alinalippiello.com/progetti/shinkenchiku-4-houses",
+      "hasHashOnlyChanges": false,
+      "hashOnlyCount": 0,
       "baseline": {
         "label": "shinkenchiku-4-houses",
         "file": "progetti/shinkenchiku-4-houses/index.html",
@@ -281,6 +297,8 @@
       "label": "europan-11-floating-blocks-venezia",
       "status": "OK",
       "url": "https://alinalippiello.com/progetti/europan-11-floating-blocks-venezia",
+      "hasHashOnlyChanges": false,
+      "hashOnlyCount": 0,
       "baseline": {
         "label": "europan-11-floating-blocks-venezia",
         "file": "progetti/europan-11-floating-blocks-venezia/index.html",
@@ -319,6 +337,8 @@
       "label": "aluartforum-ilica-residenze",
       "status": "OK",
       "url": "https://alinalippiello.com/progetti/aluartforum-ilica-residenze",
+      "hasHashOnlyChanges": false,
+      "hashOnlyCount": 0,
       "baseline": {
         "label": "aluartforum-ilica-residenze",
         "file": "progetti/aluartforum-ilica-residenze/index.html",
@@ -357,6 +377,8 @@
       "label": "expo-milano-2015-cluster",
       "status": "OK",
       "url": "https://alinalippiello.com/progetti/expo-milano-2015-cluster",
+      "hasHashOnlyChanges": false,
+      "hashOnlyCount": 0,
       "baseline": {
         "label": "expo-milano-2015-cluster",
         "file": "progetti/expo-milano-2015-cluster/index.html",
@@ -395,6 +417,8 @@
       "label": "split-mat-building-diocleziano",
       "status": "OK",
       "url": "https://alinalippiello.com/progetti/split-mat-building-diocleziano",
+      "hasHashOnlyChanges": false,
+      "hashOnlyCount": 0,
       "baseline": {
         "label": "split-mat-building-diocleziano",
         "file": "progetti/split-mat-building-diocleziano/index.html",
@@ -433,6 +457,8 @@
       "label": "koresnica-paesaggio-rurale",
       "status": "OK",
       "url": "https://alinalippiello.com/progetti/koresnica-paesaggio-rurale",
+      "hasHashOnlyChanges": false,
+      "hashOnlyCount": 0,
       "baseline": {
         "label": "koresnica-paesaggio-rurale",
         "file": "progetti/koresnica-paesaggio-rurale/index.html",
@@ -471,6 +497,8 @@
       "label": "lorenteggio-rigenerazione-urbana-milano",
       "status": "OK",
       "url": "https://alinalippiello.com/progetti/lorenteggio-rigenerazione-urbana-milano",
+      "hasHashOnlyChanges": false,
+      "hashOnlyCount": 0,
       "baseline": {
         "label": "lorenteggio-rigenerazione-urbana-milano",
         "file": "progetti/lorenteggio-rigenerazione-urbana-milano/index.html",
@@ -509,6 +537,8 @@
       "label": "zagreb-bggp-spazio-pubblico",
       "status": "OK",
       "url": "https://alinalippiello.com/progetti/zagreb-bggp-spazio-pubblico",
+      "hasHashOnlyChanges": false,
+      "hashOnlyCount": 0,
       "baseline": {
         "label": "zagreb-bggp-spazio-pubblico",
         "file": "progetti/zagreb-bggp-spazio-pubblico/index.html",
