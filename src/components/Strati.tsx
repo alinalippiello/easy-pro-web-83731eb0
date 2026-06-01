@@ -321,9 +321,9 @@ const Strati = () => {
 
   // Undo stack for reorder operations (admin only).
   type ReorderUndo =
-    | { kind: 'anchor'; conceptKey: string; prevAnchorId: string | null }
-    | { kind: 'image'; prevPositions: { id: string; pos: number | null; isCustom: boolean }[] }
-    | { kind: 'text'; prevPositions: { key: string; pos: number | null }[] };
+    | { kind: 'anchor'; conceptKey: string; prevAnchorId: string | null; label?: string }
+    | { kind: 'image'; prevPositions: { id: string; pos: number | null; isCustom: boolean }[]; label?: string }
+    | { kind: 'text'; prevPositions: { key: string; pos: number | null }[]; label?: string };
   const UNDO_STORAGE_KEY = 'strati-undo-stack-v1';
   const REDO_STORAGE_KEY = 'strati-redo-stack-v1';
   const loadStack = (key: string): ReorderUndo[] => {
