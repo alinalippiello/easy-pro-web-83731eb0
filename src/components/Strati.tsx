@@ -801,7 +801,7 @@ const Strati = () => {
       pushUndo({
         kind: 'text',
         prevPositions: sorted.map((k) => ({ key: k, pos: conceptPositions[k] ?? null })),
-      });
+      }, 'Riordinato keywords');
       const newPos: Record<string, number> = {};
       reordered.forEach((k, i) => (newPos[k] = i));
       setConceptPositions((prev) => ({ ...prev, ...newPos }));
