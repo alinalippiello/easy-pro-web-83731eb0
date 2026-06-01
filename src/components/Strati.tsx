@@ -1477,6 +1477,44 @@ const Strati = () => {
             </div>
           )}
 
+          {isAdmin && (
+            <Sheet open={historyOpen} onOpenChange={setHistoryOpen}>
+              <SheetContent side="right" className="w-80">
+                <SheetHeader>
+                  <SheetTitle className="font-display text-sm uppercase tracking-[0.2em]">Storia</SheetTitle>
+                </SheetHeader>
+                <div className="mt-6 space-y-6">
+                  <div>
+                    <p className="font-body text-[10px] uppercase tracking-wider text-muted-foreground mb-2">Annullabili</p>
+                    <div className="space-y-1">
+                      {[...undoStackRef.current].reverse().map((entry, i) => (
+                        <div key={`u-${i}`} className="font-body text-xs text-foreground p-2 rounded-sm bg-muted/40">
+                          {entry.label}
+                        </div>
+                      ))}
+                      {undoStackRef.current.length === 0 && (
+                        <p className="font-body text-xs text-muted-foreground italic">Nessuna modifica</p>
+                      )}
+                    </div>
+                  </div>
+                  <div>
+                    <p className="font-body text-[10px] uppercase tracking-wider text-muted-foreground mb-2">Ripetibili</p>
+                    <div className="space-y-1">
+                      {redoStackRef.current.map((entry, i) => (
+                        <div key={`r-${i}`} className="font-body text-xs text-muted-foreground p-2 rounded-sm bg-muted/20">
+                          {entry.label}
+                        </div>
+                      ))}
+                      {redoStackRef.current.length === 0 && (
+                        <p className="font-body text-xs text-muted-foreground italic">Nessuna modifica annullata</p>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              </SheetContent>
+            </Sheet>
+          )}
+
           <div
             className={`grid ${gridColsClass} auto-rows-[90px] md:auto-rows-[110px] lg:auto-rows-[120px] gap-1 md:gap-2 lg:gap-2.5`}
             style={{ gridAutoFlow: useExplicitGrid ? 'row' : 'row dense' }}
