@@ -353,6 +353,7 @@ const Strati = () => {
   const redoStackRef = useRef<ReorderUndo[]>(loadStack(REDO_STORAGE_KEY));
   const [undoCount, setUndoCount] = useState(undoStackRef.current.length);
   const [redoCount, setRedoCount] = useState(redoStackRef.current.length);
+  const [historyOpen, setHistoryOpen] = useState(false);
   const setUndoStack = useCallback((stack: ReorderUndo[]) => {
     undoStackRef.current = stack;
     setUndoCount(stack.length);
