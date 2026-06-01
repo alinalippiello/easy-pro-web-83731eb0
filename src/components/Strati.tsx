@@ -770,7 +770,7 @@ const Strati = () => {
           pos: orderedImageSources.find((s) => s.id === id)?.position ?? null,
           isCustom: customIdsForUndo.has(id),
         })),
-      });
+      }, 'Riordinato tasselli immagine');
     } else if (sourceTile.kind === 'text' && sourceTile.conceptKey && targetTile.conceptKey) {
       // Insert-before reorder for text tiles too.
       const allKeys = Object.keys(conceptsMap);
