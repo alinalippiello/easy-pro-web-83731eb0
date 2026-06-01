@@ -332,7 +332,11 @@ const Strati = () => {
       const raw = window.localStorage.getItem(key);
       if (!raw) return [];
       const parsed = JSON.parse(raw);
-      return Array.isArray(parsed) ? (parsed as ReorderUndo[]).slice(-20) : [];
+      if (!Array.isArray(parsed)) return [];
+      return parsed.map((item: any) => ({
+        ...item,
+        label: item.label || (item.kind === 'anchor' ? 'Anclato keyword' : item.kind === 'image' ? 'Riordinato immagini' : 'Riordinato keywords'),
+      })).slice(-20) as ReorderUndo[];
     } catch {
       return [];
     }
