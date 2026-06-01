@@ -363,8 +363,9 @@ const Strati = () => {
     setRedoCount(stack.length);
     persistStack(REDO_STORAGE_KEY, stack);
   }, []);
-  const pushUndo = useCallback((u: ReorderUndo) => {
-    setUndoStack([...undoStackRef.current, u].slice(-20));
+  const pushUndo = useCallback((u: ReorderUndo, label: string) => {
+    const entry: ReorderUndo = { ...u, label };
+    setUndoStack([...undoStackRef.current, entry].slice(-20));
     // A new user action invalidates the redo stack.
     setRedoStack([]);
   }, [setUndoStack, setRedoStack]);
