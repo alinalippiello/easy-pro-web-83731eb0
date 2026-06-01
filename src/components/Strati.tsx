@@ -706,7 +706,7 @@ const Strati = () => {
       );
       if (error) { toast.error('Permesso negato: solo l\'admin reale può salvare le modifiche'); return; }
       setConceptAnchors((prev) => ({ ...prev, [c.key]: imageTile.id }));
-      pushUndo({ kind: 'anchor', conceptKey: c.key, prevAnchorId: prevAnchor });
+      pushUndo({ kind: 'anchor', conceptKey: c.key, prevAnchorId: prevAnchor }, `Anclato "${c.title}"`);
       toast.success(`Keyword "${c.title}" spostata accanto all'immagine`);
       return;
     }
