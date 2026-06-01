@@ -5,6 +5,7 @@ import { toast } from 'sonner';
 import { useLanguage } from '@/hooks/useLanguage';
 import { useAdmin } from '@/hooks/useAdmin';
 import { supabase } from '@/integrations/supabase/client';
+import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/components/ui/sheet';
 import {
   sourceTiles,
   defaultConcepts,
@@ -320,9 +321,9 @@ const Strati = () => {
 
   // Undo stack for reorder operations (admin only).
   type ReorderUndo =
-    | { kind: 'anchor'; conceptKey: string; prevAnchorId: string | null }
-    | { kind: 'image'; prevPositions: { id: string; pos: number | null; isCustom: boolean }[] }
-    | { kind: 'text'; prevPositions: { key: string; pos: number | null }[] };
+    | { kind: 'anchor'; conceptKey: string; prevAnchorId: string | null; label?: string }
+    | { kind: 'image'; prevPositions: { id: string; pos: number | null; isCustom: boolean }[]; label?: string }
+    | { kind: 'text'; prevPositions: { key: string; pos: number | null }[]; label?: string };
   const UNDO_STORAGE_KEY = 'strati-undo-stack-v1';
   const REDO_STORAGE_KEY = 'strati-redo-stack-v1';
   const loadStack = (key: string): ReorderUndo[] => {
@@ -331,7 +332,11 @@ const Strati = () => {
       const raw = window.localStorage.getItem(key);
       if (!raw) return [];
       const parsed = JSON.parse(raw);
-      return Array.isArray(parsed) ? (parsed as ReorderUndo[]).slice(-20) : [];
+      if (!Array.isArray(parsed)) return [];
+      return parsed.map((item: any) => ({
+        ...item,
+        label: item.label || (item.kind === 'anchor' ? 'Anclato keyword' : item.kind === 'image' ? 'Riordinato immagini' : 'Riordinato keywords'),
+      })).slice(-20) as ReorderUndo[];
     } catch {
       return [];
     }
@@ -348,6 +353,7 @@ const Strati = () => {
   const redoStackRef = useRef<ReorderUndo[]>(loadStack(REDO_STORAGE_KEY));
   const [undoCount, setUndoCount] = useState(undoStackRef.current.length);
   const [redoCount, setRedoCount] = useState(redoStackRef.current.length);
+  const [historyOpen, setHistoryOpen] = useState(false);
   const setUndoStack = useCallback((stack: ReorderUndo[]) => {
     undoStackRef.current = stack;
     setUndoCount(stack.length);
@@ -358,8 +364,9 @@ const Strati = () => {
     setRedoCount(stack.length);
     persistStack(REDO_STORAGE_KEY, stack);
   }, []);
-  const pushUndo = useCallback((u: ReorderUndo) => {
-    setUndoStack([...undoStackRef.current, u].slice(-20));
+  const pushUndo = useCallback((u: ReorderUndo, label: string) => {
+    const entry: ReorderUndo = { ...u, label };
+    setUndoStack([...undoStackRef.current, entry].slice(-20));
     // A new user action invalidates the redo stack.
     setRedoStack([]);
   }, [setUndoStack, setRedoStack]);
@@ -700,7 +707,7 @@ const Strati = () => {
       );
       if (error) { toast.error('Permesso negato: solo l\'admin reale può salvare le modifiche'); return; }
       setConceptAnchors((prev) => ({ ...prev, [c.key]: imageTile.id }));
-      pushUndo({ kind: 'anchor', conceptKey: c.key, prevAnchorId: prevAnchor });
+      pushUndo({ kind: 'anchor', conceptKey: c.key, prevAnchorId: prevAnchor }, `Anclato "${c.title}"`);
       toast.success(`Keyword "${c.title}" spostata accanto all'immagine`);
       return;
     }
@@ -764,7 +771,7 @@ const Strati = () => {
           pos: orderedImageSources.find((s) => s.id === id)?.position ?? null,
           isCustom: customIdsForUndo.has(id),
         })),
-      });
+      }, 'Riordinato tasselli immagine');
     } else if (sourceTile.kind === 'text' && sourceTile.conceptKey && targetTile.conceptKey) {
       // Insert-before reorder for text tiles too.
       const allKeys = Object.keys(conceptsMap);
@@ -795,7 +802,7 @@ const Strati = () => {
       pushUndo({
         kind: 'text',
         prevPositions: sorted.map((k) => ({ key: k, pos: conceptPositions[k] ?? null })),
-      });
+      }, 'Riordinato keywords');
       const newPos: Record<string, number> = {};
       reordered.forEach((k, i) => (newPos[k] = i));
       setConceptPositions((prev) => ({ ...prev, ...newPos }));
@@ -1459,7 +1466,53 @@ const Strati = () => {
               >
                 ↷ Ripeti ultimo riordino{redoCount > 0 ? ` (${redoCount})` : ''}
               </button>
+              <button
+                type="button"
+                onClick={() => setHistoryOpen(true)}
+                className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-foreground/40 bg-background text-foreground font-body text-[10px] uppercase tracking-[0.2em] hover:bg-foreground hover:text-background transition"
+                title="Mostra cronologia modifiche"
+              >
+                ⊕ Storia
+              </button>
             </div>
+          )}
+
+          {isAdmin && (
+            <Sheet open={historyOpen} onOpenChange={setHistoryOpen}>
+              <SheetContent side="right" className="w-80">
+                <SheetHeader>
+                  <SheetTitle className="font-display text-sm uppercase tracking-[0.2em]">Storia</SheetTitle>
+                </SheetHeader>
+                <div className="mt-6 space-y-6">
+                  <div>
+                    <p className="font-body text-[10px] uppercase tracking-wider text-muted-foreground mb-2">Annullabili</p>
+                    <div className="space-y-1">
+                      {[...undoStackRef.current].reverse().map((entry, i) => (
+                        <div key={`u-${i}`} className="font-body text-xs text-foreground p-2 rounded-sm bg-muted/40">
+                          {entry.label}
+                        </div>
+                      ))}
+                      {undoStackRef.current.length === 0 && (
+                        <p className="font-body text-xs text-muted-foreground italic">Nessuna modifica</p>
+                      )}
+                    </div>
+                  </div>
+                  <div>
+                    <p className="font-body text-[10px] uppercase tracking-wider text-muted-foreground mb-2">Ripetibili</p>
+                    <div className="space-y-1">
+                      {redoStackRef.current.map((entry, i) => (
+                        <div key={`r-${i}`} className="font-body text-xs text-muted-foreground p-2 rounded-sm bg-muted/20">
+                          {entry.label}
+                        </div>
+                      ))}
+                      {redoStackRef.current.length === 0 && (
+                        <p className="font-body text-xs text-muted-foreground italic">Nessuna modifica annullata</p>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              </SheetContent>
+            </Sheet>
           )}
 
           <div
