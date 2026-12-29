@@ -1,10 +1,38 @@
+import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { useAdmin } from "@/hooks/useAdmin";
 
 const IUBENDA_URL = "https://www.iubenda.com/privacy-policy/80078108";
+const IUBENDA_COOKIE_URL = `${IUBENDA_URL}/cookie-policy`;
+const IUBENDA_SCRIPT_SRC = "https://cdn.iubenda.com/iubenda.js";
 
 const Footer = () => {
   const { isAdmin } = useAdmin();
+
+  useEffect(() => {
+    const loadIubenda = () => {
+      if (document.querySelector(`script[src="${IUBENDA_SCRIPT_SRC}"]`)) return;
+
+      const script = document.createElement("script");
+      script.type = "text/javascript";
+      script.src = IUBENDA_SCRIPT_SRC;
+      const firstScript = document.getElementsByTagName("script")[0];
+
+      if (firstScript?.parentNode) {
+        firstScript.parentNode.insertBefore(script, firstScript);
+      } else {
+        document.head.appendChild(script);
+      }
+    };
+
+    if (document.readyState === "complete") {
+      loadIubenda();
+    } else {
+      window.addEventListener("load", loadIubenda);
+      return () => window.removeEventListener("load", loadIubenda);
+    }
+  }, []);
+
   return (
     <footer className="border-t border-border py-16">
       <div className="container">
@@ -15,11 +43,18 @@ const Footer = () => {
           <p className="font-body text-[10px] uppercase tracking-[0.12em] text-foreground/40 sm:text-[11px]">
             <a
               href={IUBENDA_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="transition-colors hover:text-foreground/70"
+              className="iubenda-white iubenda-noiframe iubenda-embed transition-colors hover:text-foreground/70"
+              title="Privacy Policy "
             >
-              Privacy (IT)
+              Privacy Policy
+            </a>
+            {" "}&ndash;{" "}
+            <a
+              href={IUBENDA_COOKIE_URL}
+              className="iubenda-white iubenda-noiframe iubenda-embed transition-colors hover:text-foreground/70"
+              title="Cookie Policy "
+            >
+              Cookie Policy
             </a>
             {" "}&ndash;{" "}
             <Link to="/legal#en" className="transition-colors hover:text-foreground/70">
