@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://alinalippiello.com/sitemap.xml
+Sitemap: https://easy-pro-web.lovable.app/sitemap.xml

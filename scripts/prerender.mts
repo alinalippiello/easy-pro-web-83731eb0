@@ -19,7 +19,9 @@ import { projectsSeo } from '../src/data/projectsSeo';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 const DIST = path.join(ROOT, 'dist');
-const SITE = 'https://alinalippiello.com';
+const SITE = 'https://easy-pro-web.lovable.app';
+// Keep static output comfortably below Lovable's 50,000-file publish limit.
+const MAX_PRERENDER_PAGES = 500;
 
 /**
  * Centralized OG fallback image.
@@ -155,7 +157,6 @@ function injectMeta(
 
 interface SitemapEntry {
   loc: string;
-  lastmod: string;
   changefreq: string;
   priority: string;
   image?: { loc: string; title: string; caption: string };
@@ -174,7 +175,7 @@ function buildSitemap(entries: SitemapEntry[]): string {
       const img = e.image
         ? `\n    <image:image>\n      <image:loc>${escapeHtml(e.image.loc)}</image:loc>\n      <image:title>${escapeHtml(e.image.title)}</image:title>\n      <image:caption>${escapeHtml(e.image.caption)}</image:caption>\n    </image:image>`
         : '';
-      return `  <url>\n    <loc>${escapeHtml(e.loc)}</loc>${alt ? '\n' + alt : ''}\n    <lastmod>${e.lastmod}</lastmod>\n    <changefreq>${e.changefreq}</changefreq>\n    <priority>${e.priority}</priority>${img}\n  </url>`;
+      return `  <url>\n    <loc>${escapeHtml(e.loc)}</loc>${alt ? '\n' + alt : ''}\n    <changefreq>${e.changefreq}</changefreq>\n    <priority>${e.priority}</priority>${img}\n  </url>`;
     })
     .join('\n');
 
@@ -205,13 +206,14 @@ async function main() {
     );
   }
 
-  // <lastmod> uses the build date in W3C YYYY-MM-DD form (Google accepts this).
-  const today = new Date().toISOString().slice(0, 10);
+  const plannedPages = projectsSeo.length + 2; // Home + legal + projects.
+  if (plannedPages > MAX_PRERENDER_PAGES) {
+    throw new Error(`[prerender] Refusing to generate ${plannedPages} pages; cap is ${MAX_PRERENDER_PAGES}.`);
+  }
 
   const sitemapEntries: SitemapEntry[] = [
     {
       loc: `${SITE}/`,
-      lastmod: today,
       changefreq: 'monthly',
       priority: '1.0',
       alternates: [
@@ -259,7 +261,6 @@ async function main() {
 
     sitemapEntries.push({
       loc: url,
-      lastmod: today,
       changefreq: 'yearly',
       priority: '0.8',
       image: {
@@ -293,7 +294,6 @@ async function main() {
 
   sitemapEntries.push({
     loc: `${SITE}/legal`,
-    lastmod: today,
     changefreq: 'yearly',
     priority: '0.3',
   });
@@ -703,12 +703,10 @@ async function validateGeneratedPages(): Promise<void> {
       // communicate what the portfolio is about.
       requireTitleIncludes: ['Alina Lippiello'],
       requireDescriptionIncludesAny: [
-        'Hejduk',
-        'Branzi',
-        'tipologia',
-        'tipologica',
-        'modelli abitativi',
-        'ricerca',
+        'urban regeneration',
+        'masterplanning',
+        'landscape architecture',
+        'concept designer',
       ],
     },
   ];

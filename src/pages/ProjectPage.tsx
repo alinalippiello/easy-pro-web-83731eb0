@@ -6,7 +6,7 @@ import { slugToProject } from '@/data/projectsSeo';
 import { useLanguage } from '@/hooks/useLanguage';
 import NotFound from './NotFound';
 
-const SITE_URL = 'https://alinalippiello.com';
+const SITE_URL = 'https://easy-pro-web.lovable.app';
 
 const ProjectPage = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -101,7 +101,7 @@ const ProjectPage = () => {
     }));
     const previousTitle = document.title;
 
-    document.title = `${seo.title} | Alina Lippiello`;
+    document.title = ogTitle;
     targets.forEach(({ el, prop, value }) => el.setAttribute(prop, value));
 
     return () => {
